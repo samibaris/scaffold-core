@@ -11,7 +11,12 @@ Thumbs.db
 *.log
 npm-debug.log*
 
-# Generated test outputs
+# Generated test & demo outputs (never push to GitHub)
 tmp/
 .tmp/
 out/
+demo_app/
+*_demo/
+sandbox/
+playground/
+
