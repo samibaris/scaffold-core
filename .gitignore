@@ -1,5 +1,8 @@
-# Dependencies
-node_modules/
+# Dart & Pub
+.dart_tool/
+.packages
+build/
+pubspec.lock
 
 # OS & Editor files
 .DS_Store
@@ -9,7 +12,6 @@ Thumbs.db
 
 # Logs
 *.log
-npm-debug.log*
 
 # Generated test & demo outputs (never push to GitHub)
 tmp/
@@ -19,4 +21,3 @@ demo_app/
 *_demo/
 sandbox/
 playground/
-
