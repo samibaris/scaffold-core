@@ -21,7 +21,7 @@ export const c = {
 export function printBanner(version) {
   console.log('');
   console.log(c.cyan(c.bold('  ╔══════════════════════════════════════════════════════╗')));
-  console.log(c.cyan(c.bold('  ║')) + c.bold('   scaffoldCore (sc)                                  ') + c.cyan(c.bold('║')));
+  console.log(c.cyan(c.bold('  ║')) + c.bold('   ScaffoldCore (sc)                                  ') + c.cyan(c.bold('║')));
   console.log(c.cyan(c.bold('  ║')) + c.gray(`   Flutter Base Repo & AI Security Framework  v${version}  `) + c.cyan(c.bold('║')));
   console.log(c.cyan(c.bold('  ╚══════════════════════════════════════════════════════╝')));
   console.log('');

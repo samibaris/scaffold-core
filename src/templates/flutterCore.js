@@ -6,7 +6,7 @@ export function buildFlutterCoreTemplates(opts) {
   const needsDio = securityLevel === 'standard' || securityLevel === 'high';
 
   const pubspec = `name: ${projectName}
-description: Secure Flutter application scaffolded by scaffoldCore (sc).
+description: Secure Flutter application scaffolded by ScaffoldCore (sc).
 publish_to: 'none'
 version: 0.1.0+1
 
@@ -28,7 +28,7 @@ flutter:
   uses-material-design: true
 `;
 
-  const analysisOptions = `# scaffoldCore Security & Code Quality Linter Rules
+  const analysisOptions = `# ScaffoldCore Security & Code Quality Linter Rules
 include: package:flutter_lints/flutter.yaml
 
 analyzer:
@@ -89,7 +89,7 @@ ${securityLevel === 'high' ? 'CERT_SHA256_FINGERPRINT=REPLACE_WITH_YOUR_SERVER_S
 
   const projectReadme = `# ${projectName}
 
-> Generated with **scaffoldCore (\`sc\`)** — AI-Assisted Flutter Base Repository & Security Framework.
+> Generated with **ScaffoldCore (\`sc\`)** — AI-Assisted Flutter Base Repository & Security Framework.
 
 ## Configuration Summary
 
@@ -126,7 +126,7 @@ See \`SECURITY_RULES.md\` and the generated AI guardrail files before using any 
 
   const metadataJson = JSON.stringify(
     {
-      generator: 'scaffoldCore',
+      generator: 'ScaffoldCore',
       cli: 'sc',
       generatedAt: new Date().toISOString(),
       projectName,

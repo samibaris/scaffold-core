@@ -174,7 +174,7 @@ function handleAudit(positional) {
   if (report.score < 100) {
     warn('Eksik güvenlik kontrolleri tespit edildi. Ayrıntılar için yukarıdaki FAIL maddelerini inceleyin.');
   } else {
-    success('Proje tüm scaffoldCore OWASP MASVS & AI Guardrail temel kontrollerinden geçti!');
+    success('Proje tüm ScaffoldCore OWASP MASVS & AI Guardrail temel kontrollerinden geçti!');
   }
 }
 
@@ -183,7 +183,7 @@ export async function runCli(argv) {
   const cmd = positional[0];
 
   if (flags.version || flags.v) {
-    console.log(`scaffoldCore (sc) v${VERSION}`);
+    console.log(`ScaffoldCore (sc) v${VERSION}`);
     return;
   }
 

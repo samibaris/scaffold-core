@@ -1,9 +1,9 @@
-# scaffoldCore (`sc`)
+# ScaffoldCore (`sc`)
 
 > **Yapay Zeka ile Geliştirilen Flutter Tabanlı Mobil Uygulamalar İçin Base Repo ve Güvenlik Çerçevesi**  
 > *A Base Repository and Security Framework for AI-Assisted Flutter-Based Mobile Applications*
 
-`scaffoldCore` (`sc`), geliştiricilerin proje büyüklüğüne göre uygun **Flutter mimarisini**, **state management** yaklaşımını, **OWASP MASVS** uyumlu güvenlik katmanlarını ve **yapay zeka kod asistanı güvenlik kurallarını (AI Guardrails)** etkileşimli bir terminal sihirbazıyla saniyeler içinde kurmasını sağlayan sıfır-bağımlılıklı CLI aracıdır.
+`ScaffoldCore` (`sc`), geliştiricilerin proje büyüklüğüne göre uygun **Flutter mimarisini**, **state management** yaklaşımını, **OWASP MASVS** uyumlu güvenlik katmanlarını ve **yapay zeka kod asistanı güvenlik kurallarını (AI Guardrails)** etkileşimli bir terminal sihirbazıyla saniyeler içinde kurmasını sağlayan sıfır-bağımlılıklı CLI aracıdır.
 
 ---
 
@@ -33,7 +33,7 @@ Gereksinim: **Node.js >= 18**
 
 ```bash
 git clone <repo-url>
-cd scaffoldCore
+cd scaffold-core
 npm link
 ```
 

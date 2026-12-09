@@ -19,7 +19,7 @@ function withTempDir(fn) {
 
 test('sc --version prints version', () => {
   const out = execFileSync('node', [BIN, '--version'], { encoding: 'utf8' });
-  assert.match(out, /scaffoldCore \(sc\) v0\.1\.0/);
+  assert.match(out, /ScaffoldCore \(sc\) v0\.1\.0/);
 });
 
 test('sc init generates small (MVVM + Provider + basic) project', () => {

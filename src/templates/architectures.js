@@ -133,7 +133,7 @@ class HomePage extends StatelessWidget {
     return BlocProvider(
       create: (_) => HealthCubit(GetSecurityStatus(SecurityRepositoryImpl()))..load(),
       child: Scaffold(
-        appBar: AppBar(title: const Text('scaffoldCore (Clean + BLoC)')),
+        appBar: AppBar(title: const Text('ScaffoldCore (Clean + BLoC)')),
         body: BlocBuilder<HealthCubit, SecurityStatus?>(
           builder: (context, status) {
             if (status == null) {
@@ -166,7 +166,7 @@ class HomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('scaffoldCore (Clean Architecture)')),
+      appBar: AppBar(title: const Text('ScaffoldCore (Clean Architecture)')),
       body: const Center(
         child: Text('Clean Architecture + OWASP MASVS Security Base Ready'),
       ),
@@ -230,7 +230,7 @@ class HomeScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final endpoint = ref.watch(endpointSummaryProvider);
     return Scaffold(
-      appBar: AppBar(title: const Text('scaffoldCore (Feature-First + Riverpod)')),
+      appBar: AppBar(title: const Text('ScaffoldCore (Feature-First + Riverpod)')),
       body: Center(child: Text('Secure Endpoint: \$endpoint')),
     );
   }
@@ -251,7 +251,7 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('scaffoldCore (Feature-First)')),
+      appBar: AppBar(title: const Text('ScaffoldCore (Feature-First)')),
       body: const Center(child: Text('Feature-First Secure Base Ready')),
     );
   }
@@ -316,7 +316,7 @@ ${
     ? '    final vm = context.watch<HomeViewModel>();\n'
     : ''
 }    return Scaffold(
-      appBar: AppBar(title: const Text('scaffoldCore (MVVM)')),
+      appBar: AppBar(title: const Text('ScaffoldCore (MVVM)')),
       body: Center(
         child: Text(${
           stateManager === 'provider'
