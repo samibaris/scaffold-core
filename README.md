@@ -20,11 +20,12 @@
   - Release modda log bastıran ve hassas alanları maskeleyen `AppLogger`
   - HTTPS zorunlu `SecureHttpClient` (Dio + Auth Interceptor + opsiyonel SSL Certificate Pinning)
   - Yüksek güvenlikte `IntegrityGuard` ve obfuscated release derleme betiği (`scripts/build_release.sh`)
-- **Yapay Zeka Güvenlik Kuralları (AI Guardrails) ve Çapraz Araç Skill Seti:**
+- **Yapay Zeka Proje Bağlamı, Güvenlik Kuralları ve Çapraz Araç Skill Seti:**
+  - Kurulum seçimlerini, klasör ağacını, kurulu servisleri ve aktif güvenlik katmanlarını tek sayfada özetleyen otomatik **`PROJECT_CONTEXT.md`** (yapay zeka araçlarına projeyi her oturumda yeniden anlatma ihtiyacını ortadan kaldırır).
   - Seçilen mimari ve güvenlik seviyesine göre otomatik `AGENTS.md`, `.cursorrules`, `.github/copilot-instructions.md` ve `SECURITY_RULES.md` üretimi.
-  - Tüm yapay zeka araçlarının ortak okuyabileceği `.agents/skills/<skill>/SKILL.md` standardında 6 dinamik skill: `add-feature`, `security-review`, `project-maintenance`, `api-and-networking`, `testing-and-verification`, `release-hardening`.
+  - Tüm yapay zeka araçlarının ortak okuyabileceği `.agents/skills/<skill>/SKILL.md` standardında, seçilen mimari/state management/güvenlik seviyesine göre özelleşen 6 dinamik skill: `add-feature`, `security-review`, `project-maintenance`, `api-and-networking`, `testing-and-verification`, `release-hardening`.
 - **Statik Güvenlik Denetimi (`sc audit`):**
-  - Herhangi bir Flutter projesini 10 temel OWASP ve AI kural/skill uyumluluğu kriteri üzerinden tarayıp **0–100 uyum skoru** raporlar.
+  - Herhangi bir Flutter projesini 11 temel OWASP ve AI kural/skill/bağlam uyumluluğu kriteri üzerinden tarayıp **0–100 uyum skoru** raporlar.
 
 ---
 

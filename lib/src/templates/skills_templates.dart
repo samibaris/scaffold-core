@@ -39,6 +39,48 @@ lib/
   }
 }
 
+String _stateManagementRules(ScaffoldOptions opts) {
+  switch (opts.stateManager) {
+    case 'bloc':
+      return '''- Use `Cubit` for simple state transitions and `Bloc` (Event/State) for complex multi-step flows.
+- Keep state classes immutable (extend `Equatable`) and never mutate state fields in place.
+- Scope `BlocProvider` to the lowest common ancestor; avoid global singletons unless truly app-wide.''';
+    case 'riverpod':
+      return '''- Expose repositories and controllers through typed Riverpod providers (`Provider`, `AsyncNotifierProvider`, `NotifierProvider`).
+- Use `ref.watch` inside `build()` with `.select()` for granular rebuilds; use `ref.read` only inside event callbacks.
+- Never pass `BuildContext` into providers or repositories.''';
+    default:
+      return '''- Extend `ChangeNotifier` in ViewModels/Providers and call `notifyListeners()` only when state actually changes.
+- Use `context.select` or `Consumer` to limit widget rebuilds; use `context.read` inside button callbacks.
+- Always dispose controllers and subscriptions inside `dispose()`.''';
+  }
+}
+
+String _layerDriftRules(ScaffoldOptions opts) {
+  switch (opts.architecture) {
+    case 'clean':
+      return '''- `domain/` MUST remain pure Dart (zero imports from `package:flutter`, `package:dio`, or `flutter_secure_storage`).
+- `presentation/` MUST NOT import `data/datasources/` directly; depend on `domain/` use cases or contracts.''';
+    case 'feature_first':
+      return '''- Features under `lib/features/<name>/` must not reach into another feature's private `presentation/` widgets; share reusable code via `lib/core/`.
+- Keep `presentation/` free of raw `Dio` or `FlutterSecureStorage` calls (delegate to `data/` repositories).''';
+    default:
+      return '''- `views/` must only render UI and forward user intents to `viewmodels/`; no direct HTTP or storage access in widgets.
+- Keep `models/` immutable and free of Flutter widget imports.''';
+  }
+}
+
+String _stateTestGuide(ScaffoldOptions opts) {
+  switch (opts.stateManager) {
+    case 'bloc':
+      return '- Test every `Cubit`/`Bloc` by asserting emitted state sequences for success and failure paths with mocked use cases/repositories.';
+    case 'riverpod':
+      return '- Test providers using `ProviderContainer(overrides: [...])` and verify state transitions and disposal cleanly.';
+    default:
+      return '- Test `ChangeNotifier` ViewModels/Providers by verifying listener notifications and resulting state values with mocked services.';
+  }
+}
+
 Map<String, String> buildSkillsTemplates(ScaffoldOptions opts) {
   final archInfo = kArchitectures[opts.architecture]!;
   final smInfo = kStateManagers[opts.stateManager]!;
@@ -54,6 +96,8 @@ description: Standard procedure for adding a new feature or screen in ${opts.pro
 
 # Skill: Add Feature (`${opts.projectName}`)
 
+> **Prerequisite:** Read `PROJECT_CONTEXT.md` first if you have not already done so in this session.
+
 Read this skill **before** creating any new screen, module, or business feature.
 
 ## 1. Architectural Contract
@@ -65,14 +109,17 @@ Read this skill **before** creating any new screen, module, or business feature.
 ## 2. Required Folder & File Layout
 ${_featureFolderGuide(opts)}
 
-## 3. Implementation Order
+## 3. State Management Rules (${smInfo.label})
+${_stateManagementRules(opts)}
+
+## 4. Implementation Order
 1. Define immutable data/entity models first.
 2. Implement data/repository layer using `SecureStorageService` and ${hasDio ? '`SecureHttpClient`' : 'HTTPS-only clients'} (never call HTTP/storage directly from widgets).
 3. Implement state management (`${smInfo.label}`) with explicit loading, data, and error states.
 4. Build presentation widgets using `const` constructors wherever possible to minimize rebuilds.
 5. Add unit/widget tests under `test/` mirroring the `lib/` path.
 
-## 4. Done Criteria
+## 5. Done Criteria
 - Run `flutter analyze` (zero warnings/errors).
 - Run `sc audit .` (confirm compliance score remains intact).
 ''',
@@ -84,6 +131,8 @@ description: OWASP mobile security checklist for auth, storage, networking, and 
 
 # Skill: Security Review (`${opts.projectName}`)
 
+> **Prerequisite:** Check active OWASP controls in `PROJECT_CONTEXT.md`.
+
 Read this skill whenever modifying authentication, tokens, local storage, network calls, or user PII.
 
 ## 1. Mandatory OWASP Controls (${secInfo.label})
@@ -92,7 +141,7 @@ Read this skill whenever modifying authentication, tokens, local storage, networ
 - **Networking:** Enforce `https://` only. Never bypass TLS validation (`badCertificateCallback = (_) => true` is forbidden).
 - **Logging:** Never use `print()`. Always use `AppLogger` so logs are suppressed in release builds and sensitive fields are redacted.
 - **Input Validation:** Validate and sanitize user inputs before sending requests or persisting data.
-${isHigh ? '''- **High-Assurance Resilience:** Keep SHA-256 certificate pinning intact in `SecureHttpClient` and invoke `IntegrityGuard.isEnvironmentTrusted()` before critical transactions.
+${isHigh ? '''- **High-Assurance Resilience (L2):** Keep SHA-256 certificate pinning intact in `SecureHttpClient` and invoke `IntegrityGuard.isEnvironmentTrusted()` before critical transactions.
 ''' : ''}
 ## 2. Verification Gate
 1. Run `sc audit .` and verify **0 FAIL** items.
@@ -102,22 +151,25 @@ ${isHigh ? '''- **High-Assurance Resilience:** Keep SHA-256 certificate pinning 
 
     '.agents/skills/project-maintenance/SKILL.md': '''---
 name: project-maintenance
-description: Periodic maintenance routine for folder hygiene, architectural drift prevention, and dependency health.
+description: Periodic maintenance routine for folder hygiene, architectural drift prevention (${archInfo.label}), and dependency health.
 ---
 
 # Skill: Project Maintenance (`${opts.projectName}`)
 
+> **Prerequisite:** Compare current folders against the canonical layout in `PROJECT_CONTEXT.md`.
+
 Read this skill during scheduled maintenance, sprint cleanup, or before large refactors.
 
-## 1. Folder & Layer Hygiene
+## 1. Folder & Layer Hygiene (${archInfo.label})
 - Verify every file under `lib/` conforms to the **${archInfo.label}** folder structure.
+${_layerDriftRules(opts)}
 - Detect and remove orphaned widgets, dead code, unused assets, or duplicate utility helpers.
-- Ensure no UI file directly imports `dio` or `flutter_secure_storage` (must go through service/repository abstractions).
 
 ## 2. Dependency & Security Audit
 1. Check outdated packages: `flutter pub outdated`.
 2. Review third-party `pub.dev` dependencies for maintenance status and security advisories; remove unused dependencies from `pubspec.yaml`.
 3. Confirm `analysis_options.yaml` strict rules have not been weakened or bypassed with unjustified `// ignore:` comments.
+4. Keep `PROJECT_CONTEXT.md` updated if new core services or top-level modules are introduced.
 
 ## 3. Health Report
 Run and record:
@@ -133,6 +185,8 @@ description: Secure API integration, DTO mapping, timeout, and error-handling gu
 
 # Skill: API & Networking (`${opts.projectName}`)
 
+> **Prerequisite:** Review core networking setup in `PROJECT_CONTEXT.md`.
+
 Read this skill before adding a new REST/GraphQL endpoint, DTO model, or HTTP interceptor.
 
 ## 1. Client & Transport Rules
@@ -147,15 +201,15 @@ ${isHigh ? '- Preserve certificate pinning configuration (`CERT_SHA256_FINGERPRI
 
     '.agents/skills/testing-and-verification/SKILL.md': '''---
 name: testing-and-verification
-description: Pre-completion verification workflow covering unit tests, widget tests, static analysis, and sc audit.
+description: Pre-completion verification workflow covering ${smInfo.label} unit tests, widget tests, static analysis, and sc audit.
 ---
 
 # Skill: Testing & Verification (`${opts.projectName}`)
 
 Read this skill before marking any feature, bugfix, or refactor as complete.
 
-## 1. Test Coverage Expectations
-- Every new repository, service, or state controller (`${smInfo.label}`) must have unit tests with mocked I/O dependencies.
+## 1. Test Coverage Expectations (${smInfo.label})
+${_stateTestGuide(opts)}
 - Every new user-facing screen must have at least one widget test verifying rendering and primary user interaction.
 - Security-critical code (token storage, HTTPS enforcement, input validation) must include negative test cases.
 
@@ -170,19 +224,22 @@ Do not claim a task is complete if any of the three checks fail.
 
     '.agents/skills/release-hardening/SKILL.md': '''---
 name: release-hardening
-description: Pre-release security hardening and Flutter performance checklist for Android and iOS builds.
+description: Pre-release security hardening (${secInfo.label}) and Flutter performance checklist for Android and iOS builds.
 ---
 
 # Skill: Release Hardening (`${opts.projectName}`)
 
 Read this skill before producing a staging or production mobile build.
 
-## 1. Security Hardening
+## 1. Security Hardening (${secInfo.label})
 - Verify `debugShowCheckedModeBanner: false` and release log suppression (`AppLogger` / no `print()`).
-- Build with code obfuscation and split debug symbols:
+${isHigh ? '''- Build using `./scripts/build_release.sh` (enforces `--obfuscate`, `--split-debug-info`, and `APP_ENV=production`).
+- Confirm `CERT_SHA256_FINGERPRINT` is configured for production and `IntegrityGuard.isEnvironmentTrusted()` is active.
+''' : '''- Build with code obfuscation and split debug symbols:
   ```bash
   flutter build apk --release --obfuscate --split-debug-info=build/debug-info --dart-define=APP_ENV=production
   ```
+'''}
 - Confirm Android `AndroidManifest.xml` does not enable `android:usesCleartextTraffic="true"` and iOS `Info.plist` keeps App Transport Security (ATS) enabled.
 - Verify no `.env`, keystore (`.jks`), or service account files are tracked in Git.
 

@@ -107,15 +107,24 @@ void main() {
         File('$outDir/.agents/skills/security-review/SKILL.md').existsSync(),
         'Missing security-review SKILL.md',
       );
+      final projectContext =
+          File('$outDir/PROJECT_CONTEXT.md').readAsStringSync();
+      _expect(
+        projectContext.contains('medium_app') &&
+            projectContext.contains('Riverpod') &&
+            projectContext.contains('Feature-First'),
+        'PROJECT_CONTEXT.md missing medium project summary',
+      );
       final addFeatureContent =
           File('$outDir/.agents/skills/add-feature/SKILL.md').readAsStringSync();
       _expect(
-        addFeatureContent.contains('Riverpod'),
-        'add-feature SKILL.md should reflect Riverpod state management',
+        addFeatureContent.contains('Riverpod') &&
+            addFeatureContent.contains('PROJECT_CONTEXT.md'),
+        'add-feature SKILL.md should reflect Riverpod and PROJECT_CONTEXT.md',
       );
 
       final report = auditProject(outDir);
-      _expect(report.totalCount == 10, 'Expected 10 audit checks, got ${report.totalCount}');
+      _expect(report.totalCount == 11, 'Expected 11 audit checks, got ${report.totalCount}');
       _expect(report.score == 100, 'Expected 100/100, got ${report.score}');
     });
   });
@@ -149,15 +158,23 @@ void main() {
         File('$outDir/scripts/build_release.sh').existsSync(),
         'Missing build_release.sh',
       );
+      final projectContextLarge =
+          File('$outDir/PROJECT_CONTEXT.md').readAsStringSync();
+      _expect(
+        projectContextLarge.contains('enterprise_app') &&
+            projectContextLarge.contains('Clean Architecture') &&
+            projectContextLarge.contains('IntegrityGuard'),
+        'PROJECT_CONTEXT.md missing large/high project summary',
+      );
       final addFeatureLarge =
           File('$outDir/.agents/skills/add-feature/SKILL.md').readAsStringSync();
       _expect(
-        addFeatureLarge.contains('BLoC'),
-        'add-feature SKILL.md should reflect BLoC state management',
+        addFeatureLarge.contains('BLoC') && addFeatureLarge.contains('Equatable'),
+        'add-feature SKILL.md should reflect BLoC state management rules',
       );
 
       final report = auditProject(outDir);
-      _expect(report.totalCount == 10, 'Expected 10 audit checks, got ${report.totalCount}');
+      _expect(report.totalCount == 11, 'Expected 11 audit checks, got ${report.totalCount}');
       _expect(report.score == 100, 'Expected 100/100, got ${report.score}');
     });
   });
@@ -189,6 +206,7 @@ void main() {
       _expect(failedIds.contains('MASVS-PRIVACY-1'), 'Missed MASVS-PRIVACY-1');
       _expect(failedIds.contains('AI-GUARD-1'), 'Missed AI-GUARD-1');
       _expect(failedIds.contains('AI-GUARD-2'), 'Missed AI-GUARD-2');
+      _expect(failedIds.contains('AI-GUARD-3'), 'Missed AI-GUARD-3');
     });
   });
 

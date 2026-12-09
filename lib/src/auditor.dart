@@ -235,7 +235,19 @@ AuditReport auditProject(String targetDir) {
         : '${presentSkills.length}/${requiredSkills.length} skill dosyası bulundu; eksik skill tanımları var.',
   ));
 
-  // 10. DEVSECOPS-1: CI Security pipeline
+  // 10. AI-GUARD-3: AI session onboarding summary (PROJECT_CONTEXT.md)
+  final hasProjectContext = exists('PROJECT_CONTEXT.md');
+  checks.add(AuditCheck(
+    id: 'AI-GUARD-3',
+    category: 'AI Guardrails',
+    title: 'Yapay zeka proje bağlam özeti (PROJECT_CONTEXT.md)',
+    passed: hasProjectContext,
+    detail: hasProjectContext
+        ? 'PROJECT_CONTEXT.md mevcut; yapay zeka araçları proje yapısını tek dosyadan öğrenebilir.'
+        : 'PROJECT_CONTEXT.md bulunamadı; yapay zeka araçları her oturumda bağlam kaybı yaşayabilir.',
+  ));
+
+  // 11. DEVSECOPS-1: CI Security pipeline
   final hasCi = exists('.github/workflows/security-ci.yml');
   checks.add(AuditCheck(
     id: 'DEVSECOPS-1',
