@@ -20,10 +20,11 @@
   - Release modda log bastıran ve hassas alanları maskeleyen `AppLogger`
   - HTTPS zorunlu `SecureHttpClient` (Dio + Auth Interceptor + opsiyonel SSL Certificate Pinning)
   - Yüksek güvenlikte `IntegrityGuard` ve obfuscated release derleme betiği (`scripts/build_release.sh`)
-- **Yapay Zeka Güvenlik Kuralları (AI Guardrails):**
+- **Yapay Zeka Güvenlik Kuralları (AI Guardrails) ve Çapraz Araç Skill Seti:**
   - Seçilen mimari ve güvenlik seviyesine göre otomatik `AGENTS.md`, `.cursorrules`, `.github/copilot-instructions.md` ve `SECURITY_RULES.md` üretimi.
+  - Tüm yapay zeka araçlarının ortak okuyabileceği `.agents/skills/<skill>/SKILL.md` standardında 6 dinamik skill: `add-feature`, `security-review`, `project-maintenance`, `api-and-networking`, `testing-and-verification`, `release-hardening`.
 - **Statik Güvenlik Denetimi (`sc audit`):**
-  - Herhangi bir Flutter projesini OWASP MASVS ve AI kural uyumluluğu açısından tarayıp **0–100 uyum skoru** raporlar.
+  - Herhangi bir Flutter projesini 10 temel OWASP ve AI kural/skill uyumluluğu kriteri üzerinden tarayıp **0–100 uyum skoru** raporlar.
 
 ---
 

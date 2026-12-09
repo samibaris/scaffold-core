@@ -5,6 +5,7 @@ import 'templates/architecture_templates.dart';
 import 'templates/ci_templates.dart';
 import 'templates/flutter_core_templates.dart';
 import 'templates/security_templates.dart';
+import 'templates/skills_templates.dart';
 
 class GenerationResult {
   const GenerationResult({
@@ -29,6 +30,7 @@ GenerationResult generateProject(String targetDir, ScaffoldOptions opts) {
     ...buildSecurityTemplates(opts),
     ...buildArchitectureTemplates(opts),
     ...buildAiGuardrailTemplates(opts),
+    ...buildSkillsTemplates(opts),
     ...buildCiTemplates(opts),
   };
 

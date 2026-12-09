@@ -95,7 +95,27 @@ void main() {
         'Missing security-ci.yml',
       );
 
+      _expect(
+        File('$outDir/.agents/skills/add-feature/SKILL.md').existsSync(),
+        'Missing add-feature SKILL.md',
+      );
+      _expect(
+        File('$outDir/.agents/skills/project-maintenance/SKILL.md').existsSync(),
+        'Missing project-maintenance SKILL.md',
+      );
+      _expect(
+        File('$outDir/.agents/skills/security-review/SKILL.md').existsSync(),
+        'Missing security-review SKILL.md',
+      );
+      final addFeatureContent =
+          File('$outDir/.agents/skills/add-feature/SKILL.md').readAsStringSync();
+      _expect(
+        addFeatureContent.contains('Riverpod'),
+        'add-feature SKILL.md should reflect Riverpod state management',
+      );
+
       final report = auditProject(outDir);
+      _expect(report.totalCount == 10, 'Expected 10 audit checks, got ${report.totalCount}');
       _expect(report.score == 100, 'Expected 100/100, got ${report.score}');
     });
   });
@@ -129,8 +149,15 @@ void main() {
         File('$outDir/scripts/build_release.sh').existsSync(),
         'Missing build_release.sh',
       );
+      final addFeatureLarge =
+          File('$outDir/.agents/skills/add-feature/SKILL.md').readAsStringSync();
+      _expect(
+        addFeatureLarge.contains('BLoC'),
+        'add-feature SKILL.md should reflect BLoC state management',
+      );
 
       final report = auditProject(outDir);
+      _expect(report.totalCount == 10, 'Expected 10 audit checks, got ${report.totalCount}');
       _expect(report.score == 100, 'Expected 100/100, got ${report.score}');
     });
   });
@@ -161,6 +188,7 @@ void main() {
       _expect(failedIds.contains('MASVS-NETWORK-1'), 'Missed MASVS-NETWORK-1');
       _expect(failedIds.contains('MASVS-PRIVACY-1'), 'Missed MASVS-PRIVACY-1');
       _expect(failedIds.contains('AI-GUARD-1'), 'Missed AI-GUARD-1');
+      _expect(failedIds.contains('AI-GUARD-2'), 'Missed AI-GUARD-2');
     });
   });
 

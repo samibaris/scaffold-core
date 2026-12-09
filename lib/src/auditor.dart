@@ -212,7 +212,30 @@ AuditReport auditProject(String targetDir) {
         : 'Hiçbir AI güvenlik kural dosyası (AGENTS.md, .cursorrules vb.) bulunamadı.',
   ));
 
-  // 9. DEVSECOPS-1: CI Security pipeline
+  // 9. AI-GUARD-2: Cross-tool Agent Skills (.agents/skills/*/SKILL.md)
+  const requiredSkills = [
+    '.agents/skills/add-feature/SKILL.md',
+    '.agents/skills/security-review/SKILL.md',
+    '.agents/skills/project-maintenance/SKILL.md',
+    '.agents/skills/api-and-networking/SKILL.md',
+    '.agents/skills/testing-and-verification/SKILL.md',
+    '.agents/skills/release-hardening/SKILL.md',
+  ];
+  final presentSkills = [
+    for (final s in requiredSkills)
+      if (exists(s)) s,
+  ];
+  checks.add(AuditCheck(
+    id: 'AI-GUARD-2',
+    category: 'AI Guardrails',
+    title: 'Yapay zeka yaşam döngüsü skill dosyaları (.agents/skills/)',
+    passed: presentSkills.length == requiredSkills.length,
+    detail: presentSkills.length == requiredSkills.length
+        ? 'Tüm 6 standart skill dosyası mevcut (.agents/skills/).'
+        : '${presentSkills.length}/${requiredSkills.length} skill dosyası bulundu; eksik skill tanımları var.',
+  ));
+
+  // 10. DEVSECOPS-1: CI Security pipeline
   final hasCi = exists('.github/workflows/security-ci.yml');
   checks.add(AuditCheck(
     id: 'DEVSECOPS-1',

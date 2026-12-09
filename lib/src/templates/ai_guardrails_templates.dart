@@ -40,9 +40,21 @@ Map<String, String> buildAiGuardrailTemplates(ScaffoldOptions opts) {
    - All generated code MUST pass `flutter analyze` with zero errors under `analysis_options.yaml`.
    - Validate and sanitize all user inputs before network transmission or local persistence.
 $highSection
-## 3. Mandatory Verification Before Completing Any Task
+## 3. Cross-Tool Agent Skills (Single Source of Truth)
+Before executing any task below, ALL AI coding assistants (Cursor, GitHub Copilot, Claude Code, Antigravity, Codex, etc.) MUST read the corresponding skill file:
+
+| Task / Trigger | Mandatory Skill File |
+| --- | --- |
+| Adding a new screen or business feature | `.agents/skills/add-feature/SKILL.md` |
+| Auth, storage, API, or sensitive data changes | `.agents/skills/security-review/SKILL.md` |
+| Periodic cleanup, refactor, or dependency check | `.agents/skills/project-maintenance/SKILL.md` |
+| Adding REST/GraphQL endpoints or DTOs | `.agents/skills/api-and-networking/SKILL.md` |
+| Before marking any task complete | `.agents/skills/testing-and-verification/SKILL.md` |
+| Preparing a staging/production mobile build | `.agents/skills/release-hardening/SKILL.md` |
+
+## 4. Mandatory Verification Before Completing Any Task
 - Run `flutter analyze` and confirm zero security lint errors.
-- Run `sc audit .` to verify OWASP MASVS and AI-guardrail compliance.
+- Run `sc audit .` to verify OWASP and AI-guardrail compliance.
 ''';
 
   final files = <String, String>{
