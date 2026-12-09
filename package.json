@@ -1,0 +1,30 @@
+{
+  "name": "scaffold-core",
+  "version": "0.1.0",
+  "description": "AI-assisted Flutter base repository generator and OWASP MASVS security framework CLI (sc)",
+  "type": "module",
+  "bin": {
+    "sc": "./bin/sc.js"
+  },
+  "scripts": {
+    "test": "node --test test/cli.test.js",
+    "start": "node ./bin/sc.js"
+  },
+  "keywords": [
+    "flutter",
+    "cli",
+    "scaffolding",
+    "security",
+    "owasp-masvs",
+    "ai-guardrails",
+    "clean-architecture",
+    "riverpod",
+    "bloc",
+    "provider"
+  ],
+  "author": "Sami Barış Şengezer",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
