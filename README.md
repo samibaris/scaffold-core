@@ -33,12 +33,12 @@ Gereksinim: **Dart SDK >= 3.0** (Flutter kurulu sistemlerde hazır gelir)
 
 ### 1. Doğrudan GitHub Üzerinden Tek Komutla Kurulum (3. Şahıslar İçin)
 ```bash
-dart pub global activate --source git https://github.com/barissengezer/scaffold-core.git
+dart pub global activate --source git https://github.com/samibaris/scaffold-core.git
 ```
 
 ### 2. Yerel Geliştirme İçin Kurulum
 ```bash
-git clone https://github.com/barissengezer/scaffold-core.git
+git clone https://github.com/samibaris/scaffold-core.git
 cd scaffold-core
 dart pub global activate --source path .
 ```

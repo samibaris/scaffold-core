@@ -3,7 +3,7 @@ description: >-
   ScaffoldCore (sc) is a Dart CLI that generates scale-based Flutter base
   repositories with OWASP MASVS security layers and AI coding guardrails.
 version: 0.1.0
-repository: https://github.com/barissengezer/scaffold-core
+repository: https://github.com/samibaris/scaffold-core
 
 environment:
   sdk: '>=3.0.0 <4.0.0'
